@@ -1,0 +1,28 @@
+[package]
+name = "trail-core"
+version.workspace = true
+edition.workspace = true
+description = "Git scanning and SQLite storage for Trail. No UI code."
+
+[dependencies]
+# git2: read-only access to repositories. default-features off = no OpenSSL/libssh2, since Trail never uses the network.
+git2 = { version = "0.21", default-features = false }
+# rusqlite: storage. `bundled` compiles SQLite in so every machine runs the same version.
+rusqlite = { version = "0.44", features = ["bundled"] }
+# serde: model types are serializable so Tauri (and a future --json) can reuse them.
+serde = { version = "1", features = ["derive"] }
+# thiserror: one typed error enum without boilerplate.
+thiserror = "2"
+# dirs: OS app-data folder, so CLI and desktop agree on the DB location.
+dirs = "7"
+# walkdir: folder discovery for `trail add <folder>` (skips symlink loops, supports pruning).
+walkdir = "3"
+# ureq: small blocking HTTP client (rustls TLS) for the optional GitHub connection. Only talks to github.com / api.github.com.
+ureq = { version = "3", features = ["json"] }
+# serde_json: read GitHub's JSON replies.
+serde_json = "1"
+# keyring: keeps the GitHub token in the OS keychain (macOS Keychain, Windows Credential Manager, Secret Service), never in the SQLite file.
+keyring = "4"
+
+[dev-dependencies]
+tempfile = "3"

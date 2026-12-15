@@ -1,0 +1,14 @@
+[package]
+name = "trail-cli"
+version.workspace = true
+edition.workspace = true
+description = "The `trail` command-line tool."
+
+[[bin]]
+name = "trail"
+path = "src/main.rs"
+
+[dependencies]
+trail-core = { path = "../core" }
+# clap: argument parsing (derive API).
+clap = { version = "4", features = ["derive"] }
