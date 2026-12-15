@@ -1,4 +1,5 @@
 [package]
+license.workspace = true
 name = "trail-desktop"
 version = "0.1.0"
 description = "A Tauri App"

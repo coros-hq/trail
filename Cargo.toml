@@ -5,6 +5,7 @@ members = ["crates/core", "crates/cli", "src-tauri"]
 default-members = ["crates/core", "crates/cli"]
 
 [workspace.package]
+license = "MIT"
 edition = "2024"
 version = "0.1.0"
 

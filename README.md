@@ -8,6 +8,8 @@ Trail helps you remember where you left off across your Git projects. Add your l
 
 Built with Tauri, Rust, React, and TypeScript, Trail provides a desktop app and an optional command-line tool. Repository scans are read-only: Trail keeps its own local database without changing your branches or working files.
 
+![Trail desktop app showing a project's branches, commit history, and repository status](docs/images/trail-screenshot.png)
+
 ## Features
 
 - Add a single repository or discover repositories inside a folder.
@@ -139,3 +141,7 @@ crates/core/  Repository scanning, storage, and shared application logic
 crates/cli/   The trail command-line tool
 public/       Static assets and source app icon
 ```
+
+## License
+
+Trail is licensed under the [MIT License](LICENSE).
